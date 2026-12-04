@@ -13,7 +13,7 @@ Static personal portfolio hosted on GitHub Pages.
 - Accessible mobile navigation, active section indicators, reading progress, back-to-top, and reduced-motion support.
 - Local, precompiled Tailwind CSS and responsive WebP versions of the original profile photo.
 
-The contact composer prepares a draft in the visitor's email app. It does not send, store, or collect visitor messages on a server.
+The red **Send an Email** button opens Gmail compose with the portfolio recipient prefilled. A regular email-app link is always available. The contact composer prepares a draft in Gmail or the visitor's preferred email app; visitors review and send it themselves. The website does not send, store, or collect visitor messages on a server.
 
 ## Maintenance
 

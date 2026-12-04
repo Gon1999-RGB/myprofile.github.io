@@ -362,7 +362,30 @@ html[data-theme="dark"] .theme-moon { display: none; }
   .project-filter-meta { width: 100%; }
 }
 
-/* Contact form deliberately creates a local mail draft; it never sends or stores visitor data. */
+/* Contact links open a user-controlled email draft; this site does not send or store messages. */
+.contact-email-fallback {
+  margin: 1rem auto 0;
+  color: #cbd5e1;
+  font-size: .85rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.contact-email-fallback a,
+.prepared-draft-link {
+  color: #fda4af;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-email-fallback a:hover,
+.prepared-draft-link:hover { color: #fff; }
+.contact-email-fallback a:focus-visible,
+.prepared-draft-link:focus-visible { outline-color: #fda4af; }
+.prepared-draft-link {
+  justify-self: start;
+  font-size: .875rem;
+  padding-block: .25rem;
+}
 .contact-composer {
   margin: 2.5rem auto 0;
   max-width: 760px;

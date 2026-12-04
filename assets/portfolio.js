@@ -14,7 +14,7 @@
   const themeButton = byId('theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const portfolioURL = document.querySelector('link[rel="canonical"]').href;
-  const emailLink = document.querySelector('#contact a[href^="mailto:"]');
+  const emailLink = byId('email-app-link');
   const contactEmail = emailLink ? emailLink.getAttribute('href').slice(7).split('?')[0] : '';
 
   // Remember the visitor's chosen theme, even after a refresh.
@@ -207,7 +207,7 @@
     shareStatus.textContent = copied ? 'Portfolio link copied!' : 'Copy this link: ' + portfolioURL;
   });
 
-  // Contact composer: validate locally and only open a draft in the visitor's mail client.
+  // Contact composer: validate locally and open a user-controlled draft in Gmail or a mail client.
   // There is no server-side submission, storage, analytics, or automatic email sending.
   const contactForm = byId('contact-form');
   const nameField = byId('contact-name');
@@ -215,6 +215,7 @@
   const topicField = byId('contact-topic');
   const messageField = byId('contact-message');
   const contactStatus = byId('contact-status');
+  const gmailDraftLink = byId('gmail-draft-link');
 
   [nameField, messageField].forEach((field) => {
     field.addEventListener('input', () => field.setCustomValidity(''));
@@ -233,10 +234,40 @@
     };
   }
 
+  // A single recipient is shared by the Gmail button, mail-app fallback and draft tools.
+  function gmailComposeURL(draft) {
+    const url = new URL('https://mail.google.com/mail/');
+    url.searchParams.set('view', 'cm');
+    url.searchParams.set('fs', '1');
+    url.searchParams.set('to', contactEmail);
+    if (draft) {
+      url.searchParams.set('su', draft.subject);
+      url.searchParams.set('body', draft.body);
+    }
+    return url.href;
+  }
+
   if (contactEmail) {
+    byId('send-email').href = gmailComposeURL();
     byId('contact-composer').hidden = false;
+
+    // Prepare a real clickable link as a fallback when the browser blocks a new tab.
     contactForm.addEventListener('submit', (event) => {
       event.preventDefault();
+      const draft = getDraft();
+      if (!draft) return;
+      gmailDraftLink.href = gmailComposeURL(draft);
+      gmailDraftLink.hidden = false;
+      contactStatus.textContent = 'Your Gmail draft is ready. Sign in if needed, review the draft and send it yourself. If the new tab did not open, use the link below.';
+      gmailDraftLink.click();
+    });
+    contactForm.addEventListener('input', () => {
+      gmailDraftLink.hidden = true;
+      gmailDraftLink.removeAttribute('href');
+      contactStatus.textContent = '';
+    });
+
+    byId('open-mail-app').addEventListener('click', () => {
       const draft = getDraft();
       if (!draft) return;
       const mailto = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(draft.subject)

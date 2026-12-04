@@ -1,0 +1,11 @@
+{
+  "name": "jayson-chalanag-portfolio",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.input.css -o ./assets/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -1,81 +1,73 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jayson Chalanag | IT Professional & Programmer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Jayson Chalanag's professional portfolio — IT instruction, network infrastructure, system troubleshooting and software development in Ifugao, Philippines.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://gon1999-rgb.github.io/myprofile.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jayson Chalanag | IT Professional &amp; Programmer">
+    <meta property="og:description" content="Explore my professional experience, technical skills and featured projects.">
+    <meta property="og:url" content="https://gon1999-rgb.github.io/myprofile.github.io/">
+    <meta property="og:image" content="https://gon1999-rgb.github.io/myprofile.github.io/Gon.jpg">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        
-        /* Interactive Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-
-        /* Custom Typing Cursor */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-        }
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        /* Subtle Gradient Text */
-        .text-gradient {
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('jayson-portfolio-theme');
+                if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+            } catch (error) { /* Storage may be disabled. Light mode remains available. */ }
+        }());
+    </script>
+    <link rel="stylesheet" href="assets/tailwind.min.css">
+    <link rel="stylesheet" href="assets/portfolio.css">
+    <script defer src="assets/portfolio.js"></script>
 </head>
 <body class="min-h-screen bg-white text-gray-800 selection:bg-red-200 selection:text-red-900">
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Navigation -->
-    <nav id="navbar" class="fixed w-full z-50 bg-white/90 backdrop-blur-lg border-b border-gray-100 shadow-sm transition-all duration-300 py-3">
+    <nav aria-label="Main navigation" id="navbar" class="fixed w-full z-50 bg-white/90 backdrop-blur-lg border-b border-gray-100 shadow-sm transition-all duration-300 py-3">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo/Name -->
                 <div class="flex-shrink-0 flex items-center group">
-                    <a href="#home" class="font-extrabold text-2xl tracking-tight text-red-600 transition-transform duration-300 group-hover:scale-105 inline-block">
+                    <a href="#home" aria-label="Gondar — Home" class="font-extrabold text-2xl tracking-tight text-red-600 transition-transform duration-300 group-hover:scale-105 inline-block">
                         GON<span class="text-gray-800 transition-colors">DAR</span>
                     </a>
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 items-center">
+                <div class="hidden lg:flex gap-5 xl:gap-8 items-center">
                     <a href="#about" class="nav-link text-sm text-gray-600 hover:text-red-600 font-semibold transition-all duration-300 hover:-translate-y-0.5" data-section="about">About</a>
                     <a href="#skills" class="nav-link text-sm text-gray-600 hover:text-red-600 font-semibold transition-all duration-300 hover:-translate-y-0.5" data-section="skills">Skills</a>
                     <a href="#experience" class="nav-link text-sm text-gray-600 hover:text-red-600 font-semibold transition-all duration-300 hover:-translate-y-0.5" data-section="experience">Experience</a>
                     <a href="#projects" class="nav-link text-sm text-gray-600 hover:text-red-600 font-semibold transition-all duration-300 hover:-translate-y-0.5" data-section="projects">Projects</a>
                     <a href="#education" class="nav-link text-sm text-gray-600 hover:text-red-600 font-semibold transition-all duration-300 hover:-translate-y-0.5" data-section="education">Education</a>
-                    <a href="#contact" class="bg-red-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-red-700 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95">
+                    <a href="#contact" data-section="contact" class="nav-link bg-red-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-red-700 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95">
                         Let's Talk
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-red-600 focus:outline-none p-2 bg-gray-50 rounded-lg">
-                        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Display options and mobile navigation -->
+                <div class="flex items-center gap-2 navbar-actions">
+                    <button id="theme-toggle" type="button" class="theme-toggle" hidden aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+                        <svg class="theme-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.99 12.8A9 9 0 0 1 11.2 3.01 9 9 0 1 0 20.99 12.8Z"/></svg>
+                        <svg class="theme-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                    </button>
+                    <button type="button" id="mobile-menu-btn" hidden aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden text-gray-600 hover:text-red-600 p-2 bg-gray-50 rounded-lg">
+                        <svg id="menu-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="4" x2="20" y1="12" y2="12"></line>
                             <line x1="4" x2="20" y1="6" y2="6"></line>
                             <line x1="4" x2="20" y1="18" y2="18"></line>
                         </svg>
-                        <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg id="close-icon" aria-hidden="true" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" x2="6" y1="6" y2="18"></line>
                             <line x1="6" x2="18" y1="6" y2="18"></line>
                         </svg>
@@ -85,7 +77,7 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl shadow-gray-200/50">
+        <div id="mobile-menu" hidden class="lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl shadow-gray-200/50">
             <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
                 <a href="#about" class="mobile-link block w-full px-4 py-3 text-sm font-semibold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-lg">About</a>
                 <a href="#skills" class="mobile-link block w-full px-4 py-3 text-sm font-semibold text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-lg">Skills</a>
@@ -95,8 +87,10 @@
                 <a href="#contact" class="mobile-link block w-full text-center mt-4 px-4 py-3 text-sm font-semibold bg-red-600 text-white rounded-lg shadow-sm">Let's Talk</a>
             </div>
         </div>
+        <div class="scroll-progress-track" aria-hidden="true"><div id="scroll-progress"></div></div>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-32 px-4 max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12 min-h-[90vh] justify-center">
         <div class="flex-1 text-center md:text-left z-10">
@@ -110,13 +104,13 @@
             <h1 class="reveal delay-100 text-5xl md:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-4">
                 Hi, I'm <span class="text-gradient bg-gradient-to-r from-red-600 to-rose-500">Jayson.</span><br/>
                 <span class="text-3xl md:text-5xl text-gray-700 font-bold mt-2 block min-h-[80px] md:min-h-[72px] h-auto">
-                    I am a <span id="typed-text" class="text-red-600 typing-cursor"></span>
+                    I am <span class="sr-only">an IT Professional</span><span id="typed-text" class="text-red-600" aria-hidden="true">an IT Professional</span>
                 </span>
             </h1>
             <p class="reveal delay-200 text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto md:mx-0 leading-relaxed font-light">
                 Bridging the gap between robust network infrastructure and efficient software solutions. Based in Ifugao, optimizing systems to perform at their best.
             </p>
-            <div class="reveal delay-300 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+            <div class="reveal delay-300 hero-primary-actions flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
                 <a href="#projects" class="group w-full sm:w-auto px-8 py-4 bg-red-600 text-white rounded-full font-semibold hover:bg-red-700 hover:shadow-lg hover:shadow-red-200 transition-all duration-300 hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
                     View Portfolio
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1">
@@ -127,23 +121,36 @@
                     Contact Me
                 </a>
             </div>
+            <div class="reveal delay-300 hero-quick-actions" role="group" aria-label="Portfolio resources">
+                <a href="resume.html" class="quick-action">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></svg>
+                    View résumé
+                </a>
+                <a href="https://github.com/Gon1999-RGB" target="_blank" rel="noopener noreferrer" class="quick-action">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.5a3 3 0 0 0-.83-2.33C17 15.85 20 14.8 20 10a4.7 4.7 0 0 0-1.3-3.3A4.4 4.4 0 0 0 18.6 3S17.6 2.7 15 4.3a13 13 0 0 0-6 0C6.4 2.7 5.4 3 5.4 3a4.4 4.4 0 0 0-.1 3.7A4.7 4.7 0 0 0 4 10c0 4.8 3 5.85 5.83 6.17A3 3 0 0 0 9 18.5V22"/></svg>
+                    GitHub
+                </a>
+                <button id="share-portfolio" class="quick-action" type="button" hidden>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+                    Share profile
+                </button>
+            </div>
+            <p id="share-status" class="inline-feedback" role="status" aria-live="polite"></p>
         </div>
         
-        <div class="reveal delay-200 flex-1 relative flex justify-center md:justify-end group cursor-pointer w-full max-w-md mx-auto md:max-w-none">
-            <div class="relative w-72 h-72 md:w-[450px] md:h-[450px]">
+        <div class="reveal delay-200 flex-1 relative flex justify-center md:justify-end group w-full max-w-md mx-auto md:max-w-none hero-visual">
+            <div class="relative portrait-frame">
                 <!-- Abstract Background Blobs -->
-                <div class="absolute top-0 -left-4 w-72 h-72 bg-red-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob"></div>
-                <div class="absolute top-0 -right-4 w-72 h-72 bg-rose-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
-                <div class="absolute -bottom-8 left-20 w-72 h-72 bg-orange-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-4000"></div>
+                <div class="absolute top-0 -left-4 w-72 h-72 bg-red-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 "></div>
+                <div class="absolute top-0 -right-4 w-72 h-72 bg-rose-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 "></div>
+                <div class="absolute -bottom-8 left-20 w-72 h-72 bg-orange-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 "></div>
                 
                 <!-- Profile Image container -->
                 <div class="relative w-full h-full rounded-3xl border border-white/50 shadow-2xl bg-white/50 backdrop-blur-sm overflow-hidden flex items-center justify-center transform transition-all duration-500 group-hover:-translate-y-2">
-                    <img 
-                        src="Gon.jpg" 
-                        onerror="this.src='https://placehold.co/600x600/fee2e2/dc2626?text=Jayson+C.'"
-                        alt="Jayson Chalanag" 
-                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <picture class="w-full h-full block">
+                        <source type="image/webp" srcset="assets/profile-480.webp 480w, assets/profile-960.webp 960w" sizes="(min-width: 1024px) 450px, (min-width: 768px) 38vw, 288px">
+                        <img src="Gon.jpg" alt="Jayson Chalanag" width="4608" height="4608" decoding="async" fetchpriority="high" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </picture>
                     <div class="absolute inset-0 bg-gradient-to-tr from-red-900/10 to-transparent"></div>
                 </div>
 
@@ -304,17 +311,42 @@
         </div>
     </section>
 
-    <!-- Projects Section Placeholder -->
+    <!-- Projects Section -->
     <section id="projects" class="py-24 bg-gray-50 px-4 scroll-mt-20">
         <div class="max-w-6xl mx-auto">
             <div class="reveal text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Featured Projects</h2>
                 <div class="w-20 h-1.5 bg-red-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Browse selected work by area of expertise, explore the project highlights, or search for a technology.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="project-tools" class="project-tools reveal" hidden>
+                <div class="project-search-row">
+                    <div class="project-search-field">
+                        <label for="project-search">Search projects</label>
+                        <div class="search-input-wrap">
+                            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                            <input id="project-search" type="search" placeholder="Project name, skill or technology…" autocomplete="off" aria-controls="project-grid">
+                        </div>
+                    </div>
+                </div>
+                <div class="project-filter-row">
+                    <div id="project-filters" role="group" aria-label="Filter projects" class="project-filters">
+                        <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="project-grid">All</button>
+                        <button type="button" data-project-filter="networking" aria-pressed="false" aria-controls="project-grid">Networking</button>
+                        <button type="button" data-project-filter="web" aria-pressed="false" aria-controls="project-grid">Web Development</button>
+                        <button type="button" data-project-filter="operations" aria-pressed="false" aria-controls="project-grid">IT Operations</button>
+                    </div>
+                    <div class="project-filter-meta">
+                        <span id="project-count" class="project-count" role="status" aria-live="polite">3 projects</span>
+                        <button type="button" id="reset-projects" class="small-button" disabled>Reset filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Project 1 -->
-                <div class="reveal bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
+                <article id="project-campus-network" data-project-category="networking" class="reveal bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
                     <div class="h-48 bg-gray-100 relative overflow-hidden flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-300 group-hover:text-red-300 group-hover:scale-110 transition-all duration-500"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                     </div>
@@ -325,11 +357,20 @@
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">Networking</span>
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">Hardware</span>
                         </div>
+                        <details class="project-details">
+                            <summary>Project highlights <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+                            <dl>
+                                <dt>Focus</dt><dd>Network infrastructure</dd>
+                                <dt>Scope</dt><dd>Secure, scalable LAN for educational laboratories.</dd>
+                                <dt>Purpose</dt><dd>Reliable, high-speed student access.</dd>
+                                <dt>Tools &amp; skills</dt><dd>Networking and hardware</dd>
+                            </dl>
+                        </details>
                     </div>
-                </div>
+                </article>
 
                 <!-- Project 2 -->
-                <div class="reveal delay-100 bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
+                <article id="project-student-portal" data-project-category="web" class="reveal delay-100 bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
                     <div class="h-48 bg-gray-100 relative overflow-hidden flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-300 group-hover:text-red-300 group-hover:scale-110 transition-all duration-500"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                     </div>
@@ -340,11 +381,20 @@
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">HTML/CSS</span>
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">JavaScript</span>
                         </div>
+                        <details class="project-details">
+                            <summary>Project highlights <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+                            <dl>
+                                <dt>Focus</dt><dd>Front-end development</dd>
+                                <dt>Scope</dt><dd>A single interface for assignments, schedules and grades.</dd>
+                                <dt>Purpose</dt><dd>Easier access to student information.</dd>
+                                <dt>Tools &amp; skills</dt><dd>HTML/CSS and JavaScript</dd>
+                            </dl>
+                        </details>
                     </div>
-                </div>
+                </article>
 
                 <!-- Project 3 -->
-                <div class="reveal delay-200 bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
+                <article id="project-helpdesk-dashboard" data-project-category="operations" class="reveal delay-200 bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-red-200 transition-all duration-300 group flex flex-col">
                     <div class="h-48 bg-gray-100 relative overflow-hidden flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-300 group-hover:text-red-300 group-hover:scale-110 transition-all duration-500"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                     </div>
@@ -355,8 +405,23 @@
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">System Admin</span>
                             <span class="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">PHP</span>
                         </div>
+                        <details class="project-details">
+                            <summary>Project highlights <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+                            <dl>
+                                <dt>Focus</dt><dd>IT service operations</dd>
+                                <dt>Scope</dt><dd>Centralized tracking, assignment and resolution of internal tickets.</dd>
+                                <dt>Purpose</dt><dd>More organized hardware and software support.</dd>
+                                <dt>Tools &amp; skills</dt><dd>System administration and PHP</dd>
+                            </dl>
+                        </details>
                     </div>
-                </div>
+                </article>
+            </div>
+            <div id="project-empty" class="project-empty" hidden>
+                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4m-8-5h6"/></svg>
+                <h3>No matching projects</h3>
+                <p>Try another technology or choose a different category.</p>
+                <button class="small-button" type="button" id="clear-projects">Show all projects</button>
             </div>
         </div>
     </section>
@@ -436,12 +501,63 @@
                     Connect on Facebook
                 </a>
             </div>
+
+            <div id="contact-composer" class="contact-composer reveal" hidden>
+                <div class="contact-composer-heading">
+                    <div>
+                        <p class="contact-eyebrow">LET'S CONNECT</p>
+                        <h3>Start a conversation</h3>
+                        <p>Choose a topic and prepare a message for me. Your email app will open with your draft so you can review and send it yourself.</p>
+                    </div>
+                    <button id="copy-email" class="contact-copy-button" type="button">
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        Copy email
+                    </button>
+                </div>
+                <form id="contact-form">
+                    <div class="contact-form-row">
+                        <div class="contact-field">
+                            <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+                            <input id="contact-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name">
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-reply">Reply-to email <span>(optional)</span></label>
+                            <input id="contact-reply" name="reply" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com">
+                        </div>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contact-topic">Topic</label>
+                        <select id="contact-topic" name="topic">
+                            <option>Project collaboration</option>
+                            <option>Networking &amp; IT support</option>
+                            <option>Web development</option>
+                            <option>Teaching &amp; training</option>
+                            <option>Professional opportunity</option>
+                            <option>Other inquiry</option>
+                        </select>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                        <textarea id="contact-message" name="message" rows="5" required maxlength="1500" placeholder="Tell me a little about what you need…"></textarea>
+                        <p class="form-note">* Required. Your message stays in this browser until you open your email draft.</p>
+                    </div>
+                    <div class="contact-form-actions">
+                        <button type="submit" class="contact-submit">Open email draft <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+                        <button type="button" id="copy-draft" class="contact-copy-button">Copy message</button>
+                    </div>
+                    <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </div>
     </section>
+    </main>
 
     <!-- Back to Top Button -->
     <button 
         id="back-to-top"
+        type="button"
+        tabindex="-1"
+        aria-hidden="true"
         class="fixed bottom-8 right-8 bg-gray-900 text-white p-3.5 rounded-full shadow-xl hover:bg-red-600 hover:scale-110 transition-all duration-300 z-50 group translate-y-16 opacity-0 pointer-events-none"
         aria-label="Back to top"
     >
@@ -454,138 +570,15 @@
     <!-- Footer -->
     <footer class="bg-gray-950 text-gray-500 py-8 border-t border-gray-900">
         <div class="max-w-6xl mx-auto px-4 text-center">
-            <p id="copyright-year" class="text-sm"></p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="resume.html">Résumé</a>
+                <a href="https://github.com/Gon1999-RGB" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <p id="copyright-year" class="text-sm">© 2026 Jayson Chalanag. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Set dynamic year
-        document.getElementById('copyright-year').textContent = `© ${new Date().getFullYear()} Jayson Chalanag. All rights reserved.`;
-
-        // Mobile Menu Toggle Logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
-        const closeIcon = document.getElementById('close-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        function toggleMenu() {
-            mobileMenu.classList.toggle('hidden');
-            menuIcon.classList.toggle('hidden');
-            closeIcon.classList.toggle('hidden');
-        }
-
-        mobileMenuBtn.addEventListener('click', toggleMenu);
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', toggleMenu);
-        });
-
-        const navbar = document.getElementById('navbar');
-        const backToTopBtn = document.getElementById('back-to-top');
-        const sections = document.querySelectorAll('section, div[id="about"]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        // Scroll Events
-        window.addEventListener('scroll', () => {
-            let currentScroll = window.scrollY;
-
-            // Shrink/Fade Navbar
-            if (currentScroll > 50) {
-                navbar.classList.add('py-2', 'shadow-md');
-                navbar.classList.remove('py-3', 'shadow-sm');
-                navbar.classList.replace('bg-white/90', 'bg-white/95');
-            } else {
-                navbar.classList.add('py-3', 'shadow-sm');
-                navbar.classList.remove('py-2', 'shadow-md');
-                navbar.classList.replace('bg-white/95', 'bg-white/90');
-            }
-
-            // Toggle Back to Top Button
-            if (currentScroll > 400) {
-                backToTopBtn.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
-                backToTopBtn.classList.add('translate-y-0', 'opacity-100');
-            } else {
-                backToTopBtn.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
-                backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
-            }
-
-            // Scroll Spy
-            sections.forEach(sec => {
-                const top = window.scrollY;
-                const offset = sec.offsetTop - 150;
-                const height = sec.offsetHeight;
-                const id = sec.getAttribute('id');
-
-                if(top >= offset && top < offset + height) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('text-red-600', 'font-bold');
-                        if(link.getAttribute('data-section') === id) {
-                            link.classList.add('text-red-600', 'font-bold');
-                        }
-                    });
-                }
-            });
-        });
-
-        // Back to Top Button logic
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Intersection Observer for Scroll Animations
-        const revealElements = document.querySelectorAll('.reveal');
-        
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target); 
-                }
-            });
-        }, {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // Typing Effect Logic
-        const textElement = document.getElementById("typed-text");
-        const words = ["Programmer", "Network Specialist", "IT Support Engineer"];
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function typeEffect() {
-            const currentWord = words[wordIndex];
-            
-            if (isDeleting) {
-                textElement.textContent = currentWord.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                textElement.textContent = currentWord.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typingSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                typingSpeed = 2000; // Pause at end of word
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typingSpeed = 500; // Pause before typing next word
-            }
-
-            setTimeout(typeEffect, typingSpeed);
-        }
-
-        // Start typing effect after a short delay
-        setTimeout(typeEffect, 1000);
-
-    </script>
 </body>
 </html>

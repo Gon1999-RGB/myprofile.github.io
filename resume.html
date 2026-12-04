@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Printable résumé of Jayson Chalanag, IT professional, programmer and instructor.">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Résumé | Jayson Chalanag</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/resume.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('jayson-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (error) { /* The document is always readable in light mode. */ }
+    }());
+  </script>
+</head>
+<body>
+  <header class="resume-toolbar" aria-label="Résumé actions">
+    <a class="back-link" href="index.html#home">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+      Back to portfolio
+    </a>
+    <span class="toolbar-label">Résumé preview</span>
+    <button type="button" id="print-resume" hidden>
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v8H7z"/></svg>
+      Print / Save PDF
+    </button>
+  </header>
+
+  <div class="resume-wrapper">
+    <p class="preview-note">Use <strong>Print / Save PDF</strong> or your browser’s Print command to keep a copy of this résumé. Choose “Save as PDF” as your printer destination if available.</p>
+    <main class="resume-sheet" aria-labelledby="resume-name">
+      <header class="resume-header">
+        <p class="resume-kicker">Professional résumé</p>
+        <h1 id="resume-name">Jayson Chalanag</h1>
+        <p class="resume-title">IT Professional · Programmer · Instructor</p>
+        <address class="resume-contact">
+          <span>Ifugao, Philippines</span>
+          <a href="mailto:chalanagigon@gmail.com">chalanagigon@gmail.com</a>
+          <a href="https://github.com/Gon1999-RGB">github.com/Gon1999-RGB</a>
+        </address>
+        <a class="portfolio-address" href="https://gon1999-rgb.github.io/myprofile.github.io/">gon1999-rgb.github.io/myprofile.github.io/</a>
+      </header>
+
+      <section class="resume-section">
+        <h2>Professional profile</h2>
+        <p>IT professional with experience in network infrastructure, software development, system troubleshooting and technical instruction. Combines hands-on laboratory teaching with practical IT support and system maintenance.</p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Professional experience</h2>
+        <article class="resume-item">
+          <div class="item-heading">
+            <div>
+              <h3>Instructor</h3>
+              <p class="organization">Ifugao State University — Potia Campus</p>
+            </div>
+            <p class="item-date">Jul 2025 – Present</p>
+          </div>
+          <ul>
+            <li>Deliver lectures and hands-on laboratory sessions in programming and computer networking.</li>
+            <li>Develop instructional materials, assessments and practical activities; guide students in coding, network setup and troubleshooting.</li>
+          </ul>
+        </article>
+        <article class="resume-item">
+          <div class="item-heading">
+            <div>
+              <h3>IT Systems Specialist II</h3>
+              <p class="organization">Foundever Global</p>
+            </div>
+            <p class="item-date">Jul 2024 – Jul 2025</p>
+          </div>
+          <ul>
+            <li>Provided technical support and system maintenance for hardware, software and network-related issues.</li>
+            <li>Supported stable and secure IT operations for employees and organizational systems.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="resume-section">
+        <h2>Technical skills</h2>
+        <div class="skill-rows">
+          <div><h3>Networking &amp; systems</h3><p>LAN/WAN setup, troubleshooting, hardware maintenance, system administration</p></div>
+          <div><h3>Web development</h3><p>HTML, CSS, JavaScript, PHP, SQL</p></div>
+          <div><h3>Support &amp; instruction</h3><p>IT support, mentoring, helpdesk tools, laboratory instruction</p></div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Selected projects</h2>
+        <ul class="project-list">
+          <li><strong>Campus Network Setup:</strong> Secure, scalable LAN for educational laboratory environments.</li>
+          <li><strong>Student Portal System:</strong> Front-end interface for assignments, schedules and grades.</li>
+          <li><strong>IT Helpdesk Dashboard:</strong> Centralized internal hardware and software ticket tracking, assignment and resolution.</li>
+        </ul>
+      </section>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <article class="resume-item education-item">
+          <div class="item-heading">
+            <div>
+              <h3>Bachelor of Science in Information Technology</h3>
+              <p class="organization">Ifugao State University — Potia Campus</p>
+            </div>
+            <p class="item-date">Class of 2024</p>
+          </div>
+        </article>
+        <article class="resume-item education-item">
+          <div class="item-heading">
+            <div>
+              <h3>Information and Communication Technology</h3>
+              <p class="organization">La Patria Sable — Senior High School</p>
+            </div>
+            <p class="item-date">Class of 2020</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const button = document.getElementById('print-resume');
+      button.hidden = false;
+      button.addEventListener('click', function () { window.print(); });
+    }());
+  </script>
+</body>
+</html>
